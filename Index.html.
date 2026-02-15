@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendulum Jyothisham | പെൻഡുലം ജ്യോതിഷം</title>
+    <meta name="description" content="വാസ്തു ശാസ്ത്രം, പെൻഡുലം പ്രവചനം, ദോഷപരിഹാരം. രമണൻ ജി ആചരി & രജിനി രമണൻ.">
+    
+    <style>
+        :root {
+            --neon-gold: #ffcc00;
+            --cyber-blue: #000814;
+            --electric-blue: #00d4ff;
+            --glass-card: rgba(0, 20, 50, 0.7);
+            --text-main: #e0e0e0;
+        }
+
+        * { box-sizing: border-box; }
+
+        body { 
+            margin: 0; 
+            background-color: var(--cyber-blue); 
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Background & Galaxy Animations */
+        .space-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%); z-index: -2; }
+        .galaxy-spiral { position: fixed; top: 50%; left: 50%; width: 150vw; height: 150vw; background: radial-gradient(circle, rgba(0, 212, 255, 0.08) 0%, transparent 60%); transform: translate(-50%, -50%); z-index: -1; animation: rotateGalaxy 180s linear infinite; }
+        @keyframes rotateGalaxy { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+        
+        .star { position: absolute; background: white; border-radius: 50%; opacity: 0.5; animation: twinkle var(--t) infinite ease-in-out; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+
+        /* Scroll Reveal */
+        .reveal { opacity: 0; transform: translateY(20px); transition: 0.6s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* UI Components */
+        .top-astro-container { padding: 40px 20px; text-align: center; backdrop-filter: blur(10px); background: rgba(0,0,0,0.4); }
+        .astro-panel { padding: 20px; border: 1.5px solid var(--neon-gold); background: var(--glass-card); border-radius: 20px; display: inline-block; box-shadow: 0 0 25px rgba(255, 204, 0, 0.2); min-width: 300px; }
+
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; max-width: 1000px; margin: 20px auto; padding: 0 15px; }
+        
+        .card { background: var(--glass-card); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 15px; overflow: hidden; cursor: pointer; transition: transform 0.3s, border-color 0.3s; position: relative; }
+        .card:hover { border-color: var(--neon-gold); transform: translateY(-5px); box-shadow: 0 5px 15px rgba(255, 204, 0, 0.3); }
+        .card img { width: 100%; height: 140px; object-fit: cover; }
+        .card span { display: block; padding: 12px; font-weight: bold; text-align: center; font-size: 15px; color: #fff; }
+
+        .wide-card { grid-column: span 2; display: flex; border: 1px solid var(--electric-blue); }
+        .wide-card img { width: 40%; height: 100%; }
+
+        .info-section { max-width: 900px; margin: 30px auto; padding: 25px; background: var(--glass-card); border-radius: 20px; border: 1px solid rgba(0, 212, 255, 0.1); }
+        .profiles { display: flex; justify-content: center; gap: 40px; margin-bottom: 25px; flex-wrap: wrap; }
+        .profile-item { text-align: center; }
+        .profile-item img { width: 100px; height: 100px; border-radius: 50%; border: 2.5px solid var(--electric-blue); object-fit: cover; }
+        .profile-item p { margin-top: 10px; font-weight: bold; color: var(--electric-blue); }
+
+        /* Detail & Gallery Pages */
+        .page-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--cyber-blue); z-index: 2000; overflow-y: auto; padding-bottom: 50px; }
+        .detail-nav { padding: 15px 20px; border-bottom: 1px solid var(--neon-gold); background: rgba(0,0,0,0.9); position: sticky; top: 0; z-index: 2001; display: flex; align-items: center; gap: 15px; }
+        .detail-content { max-width: 800px; margin: 20px auto; padding: 0 20px; }
+        .detail-text-box { background: var(--glass-card); padding: 30px; border-radius: 20px; border: 1px solid var(--electric-blue); text-align: justify; }
+
+        .list-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 20px; padding: 0; list-style: none; }
+        .list-grid li { background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; border-left: 3px solid var(--neon-gold); font-size: 14px; }
+
+        /* Footer */
+        .main-footer { padding: 50px 20px; background: rgba(0,0,0,0.8); text-align: center; border-top: 1px solid var(--neon-gold); margin-top: 40px; }
+        .btn { padding: 12px 28px; border-radius: 30px; border: 1.5px solid var(--neon-gold); color: var(--neon-gold); text-decoration: none; font-weight: bold; display: inline-block; margin: 8px; transition: 0.3s; background: transparent; cursor: pointer; }
+        .btn:hover { background: var(--neon-gold); color: #000; }
+        .btn-blue { border-color: var(--electric-blue); color: var(--electric-blue); }
+        .btn-blue:hover { background: var(--electric-blue); color: #000; }
+
+        @media (max-width: 600px) {
+            .wide-card { grid-column: span 2; flex-direction: column; height: auto; }
+            .wide-card img { width: 100%; height: 150px; }
+            .grid-container { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="space-bg" id="star-field"></div>
+    <div class="galaxy-spiral"></div>
+
+    <main id="home-page">
+        <header class="top-astro-container reveal">
+            <div class="astro-panel" id="astro-panel">ജ്യോതിഷ ഗണിതം തയ്യാറാക്കുന്നു...</div>
+        </header>
+
+        <section class="grid-container">
+            <div class="card reveal" onclick="showDetail('വാസ്തു ശാസ്ത്രം', 'ഗൃഹനിർമ്മാണത്തിലും ഭൂമി തിരഞ്ഞെടുക്കുന്നതിലും ഐശ്വര്യം ഉറപ്പാക്കാൻ ശാസ്ത്രീയമായ വാസ്തു പരിശോധനയും പരിഹാരങ്ങളും ഞങ്ങൾ നൽകുന്നു.', 'https://i.postimg.cc/YjdT4mBG/20260210024412-IMG-9782-JPG.jpg')">
+                <img src="https://i.postimg.cc/YjdT4mBG/20260210024412-IMG-9782-JPG.jpg" alt="Vastu">
+                <span>വാസ്തു ശാസ്ത്രം</span>
+            </div>
+
+            <div class="card reveal" onclick="showPendulum()">
+                <img src="https://i.postimg.cc/p5L7GPzp/20260210024757-IMG-9783-JPG.jpg" alt="Pendulum">
+                <span>പെൻഡുലം പ്രവചനം</span>
+            </div>
+
+            <div class="card wide-card reveal" onclick="showWorks()">
+                <img src="https://i.postimg.cc/LhxGqZF4/20260210025128-IMG-9786-JPG-(1).jpg" alt="Works">
+                <div style="padding:15px;">
+                    <span style="color:var(--electric-blue); text-align:left; padding:0;">സമീപകാല പ്രവൃത്തികൾ</span>
+                    <p style="font-size:12px; color:#aaa;">ഞങ്ങളുടെ സേവനങ്ങളുടെ ചിത്രങ്ങൾ കാണുക.</p>
+                </div>
+            </div>
+
+            <div class="card reveal" onclick="showDetail('വനിത ജ്യോതിഷി', 'സ്ത്രീകൾക്കായി വിശ്വസ്ഥതയോടും സുതാര്യതയോടും അവരുടെ പ്രശ്നങ്ങൾക്കും സംശയങ്ങൾക്കും നിവാരണത്തിനായി വനിത ജ്യോതിഷയുടെ സേവനം ലഭ്യമാണ്.', 'https://i.postimg.cc/FRd0N6jH/IMG-20260210-WA0040.jpg')">
+                <img src="https://i.postimg.cc/FRd0N6jH/IMG-20260210-WA0040.jpg" alt="Lady Astrologer">
+                <span>വനിത ജ്യോതിഷി</span>
+            </div>
+
+            <div class="card reveal" onclick="showDetail('ദോഷപരിഹാരം', 'നിങ്ങളുടെ ജീവിതത്തിലെ കഷ്ടതകൾക്കും ഗ്രഹദോഷങ്ങൾക്കും ശാസ്ത്രീയവും ഫലപ്രദവുമായ പരിഹാരങ്ങൾ നൽകുന്നു.', 'https://i.postimg.cc/14vbgN1V/20260210025012-IMG-9784-JPG-(1).jpg')">
+                <img src="https://i.postimg.cc/14vbgN1V/20260210025012-IMG-9784-JPG-(1).jpg" alt="Remedies">
+                <span>ദോഷപരിഹാരം</span>
+            </div>
+        </section>
+
+        <section class="info-section reveal">
+            <div class="profiles">
+                <div class="profile-item">
+                    <img src="https://i.postimg.cc/hJ6kFYRf/IMG-20260210-WA0041.jpg" alt="Rajini">
+                    <p>രജിനി രമണൻ</p>
+                </div>
+                <div class="profile-item">
+                    <img src="https://i.postimg.cc/NyS3hnvM/IMG-20260210-WA0042.jpg" alt="Ramanan">
+                    <p>രമണൻ ജി ആചരി</p>
+                </div>
+            </div>
+            <p style="font-size: 14px; color: #bbb; text-align: center; border-top: 1px solid rgba(255,204,0,0.3); padding-top: 20px;">
+                പൗരാണിക ഭാരതത്തിൻ്റെ നിഗൂഢ ശാസ്ത്രസങ്കേതങ്ങളിൽ ഒന്നാണ് പെൻഡുല ശാസ്ത്രം. പ്രാപഞ്ചികശക്തിയിൽനിന്നും നമ്മുടെ പ്രജ്ഞയിലേയ്ക്ക് കടന്നു വരുന്ന തരംഗങ്ങളെ പെൻഡുലത്തിൻ്റെ ചലനങ്ങളിലൂടെ വിശകലനം ചെയ്യുന്നു.
+            </p>
+        </section>
+
+        <footer class="main-footer reveal">
+            <p style="color:#888;">വേളൂത്തറയിൽ, കട്ടപ്പന സൗത്ത്, ഇടുക്കി - 685515</p>
+            <div style="margin-top:20px;">
+                <a href="tel:+919447521912" class="btn">📞 വിളിക്കുക</a>
+                <a href="https://maps.google.com/?q=Kattappana+South+Idukki" target="_blank" class="btn btn-blue">📍 ലൊക്കേഷൻ</a>
+            </div>
+        </footer>
+    </main>
+
+    <div id="overlay-page" class="page-overlay">
+        <nav class="detail-nav">
+            <button class="btn" style="padding: 8px 18px; margin:0;" onclick="closeOverlay()">← BACK</button>
+            <span id="overlay-title" style="color: var(--neon-gold); font-weight: bold;"></span>
+        </nav>
+        <div class="detail-content" id="overlay-body">
+            </div>
+    </div>
+
+    <script>
+        // Real-time Astro Calculator
+        function updateAstro() {
+            const now = new Date();
+            const days = ['ഞായർ', 'തിങ്കൾ', 'ചൊവ്വ', 'ബുധൻ', 'വ്യാഴം', 'വെള്ളി', 'ശനി'];
+            const nakshatras = ["അശ്വതി", "ഭരണി", "കാർത്തിക", "രോഹിണി", "മകയിരം", "തിരുവാതിര", "പുണർതം", "പൂയ്യം", "ആയില്യം", "മകം", "പൂരം", "ഉത്രം", "അത്തം", "ചിത്തിര", "ചോതി", "വിശാഖം", "അനിഴം", "തൃക്കേട്ട", "മൂലം", "പൂരാടം", "ഉത്രാടം", "തിരുവോണം", "അവിട്ടം", "ചതയം", "പൂരൂരുട്ടാതി", "ഉത്രട്ടാതി", "രേവതി"];
+            
+            const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            const dateStr = now.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+            
+            // Simplified logic for simulation (can be replaced with precise ephemeris)
+            const nIdx = (now.getDate() + now.getMonth()) % 27;
+
+            document.getElementById('astro-panel').innerHTML = `
+                <div style="font-weight:bold; color:var(--neon-gold); font-size:22px;">${timeStr}</div>
+                <div style="font-size:14px; margin:5px 0;">${dateStr}</div>
+                <div style="font-size:16px; margin-bottom:12px;">കുംഭം | ${days[now.getDay()]}</div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; border-top:1px solid rgba(255,255,255,0.1); padding-top:10px; text-align:left;">
+                    <div style="font-size:13px;"><span style="color:#888;">നക്ഷത്രം:</span> ${nakshatras[nIdx]}</div>
+                    <div style="font-size:13px;"><span style="color:#888;">രാശി:</span> കുംഭം</div>
+                    <div style="font-size:13px; color:#ff4d4d;"><span style="color:#888;">രാഹു:</span> 4:30-6:00</div>
+                    <div style="font-size:13px; color:#00ff00;"><span style="color:#888;">ഗുളിക:</span> 3:00-4:30</div>
+                </div>
+            `;
+        }
+
+        // Navigation Functions
+        function showDetail(title, text, imgUrl) {
+            const body = document.getElementById('overlay-body');
+            document.getElementById('overlay-title').innerText = title;
+            body.innerHTML = `
+                <img src="${imgUrl}" style="width:100%; border-radius:15px; border:1.5px solid var(--neon-gold); margin-bottom:20px;">
+                <div class="detail-text-box">${text}</div>
+            `;
+            openOverlay();
+        }
+
+        function showPendulum() {
+            document.getElementById('overlay-title').innerText = "പെൻഡുലം പ്രവചനം";
+            document.getElementById('overlay-body').innerHTML = `
+                <img src="https://i.postimg.cc/p5L7GPzp/20260210024757-IMG-9783-JPG.jpg" style="width:100%; border-radius:15px; border:1.5px solid var(--neon-gold); margin-bottom:20px;">
+                <div class="detail-text-box">
+                    പെൻഡുല ചലനത്തിലൂടെ ഉപബോധമനസ്സിൻ്റെ സഹായത്താൽ വിശകലനം ചെയ്യുന്ന പ്രധാന ദോഷങ്ങൾ:
+                    <ul class="list-grid">
+                        <li>ഈശ്വരാധീനം</li><li>ആഭിചാരം</li><li>ബാധദോഷം</li><li>പിതൃ സാന്നിധ്യം</li>
+                        <li>ശാപങ്ങൾ</li><li>ദൃഷ്ടി ദോഷം</li><li>കൈവിഷം</li><li>നവഗ്രഹ ദോഷം</li>
+                    </ul>
+                </div>
+            `;
+            openOverlay();
+        }
+
+        function showWorks() {
+            document.getElementById('overlay-title').innerText = "സമീപകാല പ്രവൃത്തികൾ";
+            document.getElementById('overlay-body').innerHTML = `
+                <div style="display:flex; flex-direction:column; gap:20px;">
+                    <div class="card"><img src="https://i.postimg.cc/YjdT4mBG/20260210024412-IMG-9782-JPG.jpg"><span>വാസ്തു പരിശോധന</span></div>
+                    <div class="card"><img src="https://i.postimg.cc/14vbgN1V/20260210025012-IMG-9784-JPG-(1).jpg"><span>പൂജാ കർമ്മങ്ങൾ</span></div>
+                </div>
+            `;
+            openOverlay();
+        }
+
+        function openOverlay() {
+            document.getElementById('overlay-page').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            window.scrollTo(0,0);
+        }
+
+        function closeOverlay() {
+            document.getElementById('overlay-page').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Star Background Generation
+        const starField = document.getElementById('star-field');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            const size = (Math.random() * 2 + 1) + 'px';
+            star.style.width = size; star.style.height = size;
+            star.style.setProperty('--t', (Math.random() * 3 + 2) + 's');
+            starField.appendChild(star);
+        }
+
+        // Reveal Animation on Scroll
+        function reveal() {
+            document.querySelectorAll(".reveal").forEach(r => {
+                if (r.getBoundingClientRect().top < window.innerHeight - 50) r.classList.add("active");
+            });
+        }
+
+        window.addEventListener("scroll", reveal);
+        window.addEventListener("load", () => { reveal(); updateAstro(); setInterval(updateAstro, 60000); });
+    </script>
+</body>
+</html>
